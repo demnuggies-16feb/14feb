@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocol V</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Outfit:wght@400;700&family=Pacifico&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=1.3">
+</head>
+
+<body class="theme-bw">
+    <div id="mobile-block">
+        <h1>⚠️ ACCESS DENIED</h1>
+        <p>This terminal is highly confidential and only accessible via Desktop environments.</p>
+        <p style="font-size: 0.8rem; margin-top: 20px; opacity: 0.7;">Mobile access is strictly prohibited.</p>
+    </div>
+    <div id="scan-lines"></div>
+    <div id="stars-container"></div>
+
+    <div id="app">
+        <!-- Phase 0: Start Screen -->
+        <div id="start-phase" class="phase">
+            <h1>SYSTEM LOCKED</h1>
+            <p>TOUCH TO INITIALIZE</p>
+            <button id="start-btn">START</button>
+        </div>
+
+        <!-- Dialog / Greeting Area -->
+        <div id="dialog-container" class="phase">
+            <p id="dialog-text" class="typewriter"></p>
+        </div>
+
+        <!-- Phase 1: Input Name -->
+        <div id="name-phase" class="phase hidden">
+            <div class="input-group">
+                <input type="text" id="name-input" placeholder="INPUT YOUR NAME" autocomplete="off">
+                <button id="name-submit-btn">SUBMIT</button>
+            </div>
+        </div>
+
+        <!-- Phase 2: Do I know you? -->
+        <div id="know-you-phase" class="phase hidden">
+            <div class="buttons-row">
+                <button id="know-yes-btn">YES</button>
+                <button id="know-no-btn">NO</button>
+            </div>
+        </div>
+
+        <!-- Phase 3: Password -->
+        <div id="password-phase" class="phase hidden">
+            <div class="input-group">
+                <input type="password" id="password-input" placeholder="ENTER PASSWORD" autocomplete="off">
+
+                <div class="password-options">
+                    <label style="cursor: pointer; font-size: 0.8rem; display: flex; align-items: center; gap: 5px;">
+                        <input type="checkbox" id="show-pass-checkbox"> VIEW PASSWORD
+                    </label>
+                </div>
+
+                <p class="hint-text">HINT: words that we always say from the first time we met</p>
+
+                <button id="password-submit-btn">UNLOCK</button>
+            </div>
+        </div>
+
+        <!-- Phase 3.5: Envelope (Just a line) -->
+        <div id="envelope-phase" class="phase hidden">
+            <div id="envelope">
+                <div class="envelope-line"></div>
+                <p>1 NEW MESSAGE</p>
+            </div>
+        </div>
+
+        <!-- Phase 3.6: The Letter -->
+        <div id="letter-phase" class="phase hidden">
+            <div id="letter-content" class="typewriter-text"></div>
+            <button id="letter-next-btn" class="hidden">NEXT >></button>
+        </div>
+
+        <!-- Phase 3.7: Censored Phase -->
+        <div id="censored-phase" class="phase hidden">
+            <span id="censored-text" class="censored">████████████████████████████████████████</span>
+
+            <!-- Hidden Question Part -->
+            <div id="final-question-container" class="hidden" style="margin-top: 50px;">
+                <h2 class="question-text">Will you be my valentine?</h2>
+                <div class="buttons-row big-buttons">
+                    <button id="val-yes-btn" class="yes-btn">YES</button>
+                    <button id="val-no-btn" class="no-btn">NO</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 4: The Question (REMOVED - Merged into Censored Phase for flow) -->
+        <!-- Logic: Click censored -> Reveal -> Wait 5s -> Show Question below it -->
+
+        <!-- Fake Error Overlay -->
+        <div id="fake-error" class="hidden">
+            <div class="error-box">
+                <h2>⚠️ SYSTEM NOTIFICATION</h2>
+                <p>Thank you for your answer! And thank you for interacting with me &lt;3</p>
+                <button onclick="location.reload()">OK</button>
+            </div>
+        </div>
+
+        <!-- Phase 5: Success -->
+        <div id="success-phase" class="phase hidden">
+            <h1 class="success-text">YAY! Thank you! &lt;3</h1>
+            <div class="gif-container">
+                <!-- Placeholder for a cute gif if needed, or just text -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Kicked Phase (Overlay) -->
+    <div id="kicked-phase" class="hidden">
+        <h1 id="kicked-msg"></h1>
+        <div id="kick-timer"></div>
+    </div>
+
+    <!-- Script Cache Bust -->
+    <script src="js/script.js?v=4"></script>
+</body>
+
+</html>
